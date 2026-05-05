@@ -1,7 +1,7 @@
 # k-clustering-with-fair-outliers
 To run, first download [Gurobi for cpp](https://www.gurobi.com/product/download-center). A [Gurobi license](https://www.gurobi.com/product/licensing) is needed.
 
-Also, see [kclustering-with-fair-outliers-baselines]() to find .ds and to generate coreset .csv files.
+Also, see [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) to find .ds and to generate coreset .csv files. [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) is a fork where we are able to retrieve the coreset.
 
 ## main_weighted.cpp
 main_weighted.cpp takes in a weighted .in file and approximates the clustering cost for the weighted and underlying unweighted problem.
@@ -61,7 +61,7 @@ facility2_coord1 facility2_coord2 ...
 ```
 
 ## coreset_to_weighted_in.py
-coreset_to_weighted_in.py takes in a .ds and a coreset .csv file from [kclustering-with-fair-outliers-baselines]() to generate a .in file for main_weighted.cpp. 
+coreset_to_weighted_in.py takes in a .ds and a coreset .csv file from [kclustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) to generate a weighted .in file for main_weighted.cpp. Color idx is the index of the color to use in the .ds file.
 
 ```
 python weighted_csv_to_in.py --clients "./kclustering-with-fair-outliers-baselines/coreset_area.csv" --ds "./kclustering-with-fair-outliers-baselines/data/real/4area.ds" --k 10 --p 2 --tau 2.24434 --z 0.0001 --path "./k-clustering-with-fair-outliers/data/real/4area_area_weighted.in" --color-idx 0
@@ -76,4 +76,19 @@ p: 2
 eps: 0.0001
 tau:  2.244335744785869
 factor:  53.00193667145482
+```
+ 
+## ari_json.py
+ari_json.py takes in a json from [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) and prints the ARI compared to the ground truth. The input to generate the json would have to be a synthetic dataset to contain the ground truth labels.
+
+```
+python ari_json.py
+./result.json
+```
+
+## ari_labels.py
+ari_labels.py takes in a text file with two lines of space seperated labels for each client for the ground truth and the clustering. The first line should be the ground truth and the second is from the clustering algorithm. The ground truth can be found from a synthetic dataset from [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) (see `#@cluster_id` comment in synthetic datasets). Outliers should be labelled as -1.
+```
+python ari_labels.py
+./labels
 ```
