@@ -1,4 +1,4 @@
-# k-clustering-with-fair-outliers
+# kp-clustering-with-fair-outliers
 To run, first download [Gurobi for cpp](https://www.gurobi.com/product/download-center). A [Gurobi license](https://www.gurobi.com/product/licensing) is needed.
 
 Also, see [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) to find .ds and to generate coreset .csv files. [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) is a fork where we are able to retrieve the coreset.
@@ -61,10 +61,10 @@ facility2_coord1 facility2_coord2 ...
 ```
 
 ## coreset_to_weighted_in.py
-coreset_to_weighted_in.py takes in a .ds and a coreset .csv file from [kclustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) to generate a weighted .in file for main_weighted.cpp. Color idx is the index of the color to use in the .ds file.
+coreset_to_weighted_in.py takes in a .ds and a coreset .csv file from [kp-clustering-with-fair-outliers-baselines](https://github.com/anon60352/kp-clustering-with-fair-outliers-baselines) to generate a weighted .in file for main_weighted.cpp. Color idx is the index of the color to use in the .ds file.
 
 ```
-python weighted_csv_to_in.py --clients "./kclustering-with-fair-outliers-baselines/coreset_area.csv" --ds "./kclustering-with-fair-outliers-baselines/data/real/4area.ds" --k 10 --p 2 --tau 2.24434 --z 0.0001 --path "./k-clustering-with-fair-outliers/data/real/4area_area_weighted.in" --color-idx 0
+python weighted_csv_to_in.py --clients "../kpclustering-with-fair-outliers-baselines/coreset_area.csv" --ds "../kp-clustering-with-fair-outliers-baselines/data/real/4area.ds" --k 10 --p 2 --tau 2.24434 --z 0.0001 --path "./data/real/4area_area_weighted.in" --color-idx 0
 ```
 
 ## tau.py
